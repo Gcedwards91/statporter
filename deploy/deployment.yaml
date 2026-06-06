@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: statporter
+  namespace: default
+  labels:
+    app: statporter
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: statporter
+  template:
+    metadata:
+      labels:
+        app: statporter
+    spec:
+      serviceAccountName: statporter
+      containers:
+        - name: statporter
+          image: burningstar4/statporter:latest
+          ports:
+            - containerPort: 9800
+          env:
+            - name: SCRAPE_INTERVAL
+              value: "10"
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
+              value: "http://otel-collector:4317"
+            - name: OTEL_SERVICE_NAME
+              value: "statporter"
+          resources:
+            limits:
+              cpu: "250m"
+              memory: "128Mi"
+            requests:
+              cpu: "50m"
+              memory: "32Mi"
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 9800
+            initialDelaySeconds: 15
+            periodSeconds: 30
+            timeoutSeconds: 5
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 9800
+            initialDelaySeconds: 5
+            periodSeconds: 10

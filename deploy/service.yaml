@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: statporter
+  namespace: default
+  labels:
+    app: statporter
+spec:
+  selector:
+    app: statporter
+  ports:
+    - name: metrics
+      port: 9800
+      targetPort: 9800
+  type: ClusterIP
