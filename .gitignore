@@ -1,0 +1,15 @@
+# compiled binary
+statporter
+
+# go test cache and coverage
+*.test
+*.out
+
+# local dev kubeconfig overrides
+.env
+
+# editor artifacts
+.vscode/
+.idea/
+*.swp
+*.swo
